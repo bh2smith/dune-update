@@ -1,13 +1,11 @@
 # Keeps the floating major version tag (e.g. `v1`) pointed at the latest
 # release so workflows referencing `bh2smith/dune-update@v1` pick up new
-# `v1.x.y` releases automatically, and publishes the package to npm.
+# `v1.x.y` releases automatically.
 #
-# Release process:
-#   1. Publish a GitHub release with a `v{major}.{minor}.{patch}` tag.
-#   2. This workflow re-points the `v{major}` tag at that release and
-#      publishes to npm (requires the NPM_TOKEN repository secret).
-#      The npm version comes from the tag, so package.json's `version` is
-#      never bumped by hand.
+# Release process: publish a GitHub release with a
+# `v{major}.{minor}.{patch}` tag; this workflow re-points the `v{major}` tag
+# at it. The package is not published to npm (package.json is private), so
+# package.json's `version` is not bumped.
 name: Release
 
 on:
@@ -32,44 +30,3 @@ jobs:
         uses: actions/publish-action@23f4c6f12633a2da8f44938b71fde9afec138fb4 # v0.4.0
         with:
           source-tag: ${{ github.event.release.tag_name }}
-
-  publish-npm:
-    name: Publish to npm
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      id-token: write # npm provenance
-
-    steps:
-      - name: Checkout
-        id: checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-        with:
-          persist-credentials: false
-
-      - name: Setup Node
-        id: setup-node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-
-      - name: Set version from release tag
-        id: set-version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Release tag '$TAG' is not v{major}.{minor}.{patch}"
-            exit 1
-          fi
-          # Only the published package.json changes; nothing is committed.
-          npm version "${TAG#v}" --no-git-tag-version --allow-same-version
-
-      # dist/ is committed and verified by check-dist, so no build step.
-      - name: Publish
-        id: npm-publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public

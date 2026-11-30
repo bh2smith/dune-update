@@ -4,7 +4,7 @@
   "version": "0.3.0",
   "author": "Ben Smith (@bh2smith)",
   "type": "module",
-  "private": false,
+  "private": true,
   "bin": {
     "dune-update": "./dist/cli.js"
   },

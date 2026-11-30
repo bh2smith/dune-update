@@ -18,13 +18,15 @@ var __toESM = (mod, isNodeMode, target) => {
       return cached;
   }
   target = mod != null ? __create(__getProtoOf(mod)) : {};
-  const to = isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
-  for (let key of __getOwnPropNames(mod))
-    if (!__hasOwnProp.call(to, key))
-      __defProp(to, key, {
-        get: __accessProp.bind(mod, key),
-        enumerable: true
-      });
+  const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+  if (mod && typeof mod === "object" || typeof mod === "function") {
+    for (let key of __getOwnPropNames(mod))
+      if (!__hasOwnProp.call(to, key))
+        __defProp(to, key, {
+          get: __accessProp.bind(mod, key),
+          enumerable: true
+        });
+  }
   if (canCache)
     cache.set(mod, to);
   return to;
@@ -33,7 +35,7 @@ var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, 
 var __require = /* @__PURE__ */ createRequire(import.meta.url);
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/error.js
-var require_error = __commonJS((exports) => {
+var require_error = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.DuneError = undefined;
 
@@ -47,20 +49,20 @@ var require_error = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/query.js
-var require_query = __commonJS((exports) => {
+var require_query = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/queryParameter.js
-var require_queryParameter = __commonJS((exports) => {
+var require_queryParameter = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.QueryParameter = exports.ParameterType = undefined;
   var ParameterType;
-  (function(ParameterType2) {
-    ParameterType2["TEXT"] = "text";
-    ParameterType2["NUMBER"] = "number";
-    ParameterType2["DATE"] = "date";
-    ParameterType2["ENUM"] = "enum";
+  (function(ParameterType) {
+    ParameterType["TEXT"] = "text";
+    ParameterType["NUMBER"] = "number";
+    ParameterType["DATE"] = "date";
+    ParameterType["ENUM"] = "enum";
   })(ParameterType || (exports.ParameterType = ParameterType = {}));
 
   class QueryParameter {
@@ -90,7 +92,7 @@ var require_queryParameter = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/requestArgs.js
-var require_requestArgs = __commonJS((exports) => {
+var require_requestArgs = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
   };
@@ -102,9 +104,9 @@ var require_requestArgs = __commonJS((exports) => {
   var assert_1 = __importDefault(__require("assert"));
   var queryParameter_1 = require_queryParameter();
   var QueryEngine;
-  (function(QueryEngine2) {
-    QueryEngine2["Medium"] = "medium";
-    QueryEngine2["Large"] = "large";
+  (function(QueryEngine) {
+    QueryEngine["Medium"] = "medium";
+    QueryEngine["Large"] = "large";
   })(QueryEngine || (exports.QueryEngine = QueryEngine = {}));
   function payloadJSON(payload) {
     return JSON.stringify(payloadRecords(payload));
@@ -174,40 +176,40 @@ var require_requestArgs = __commonJS((exports) => {
     };
   }
   var ColumnType;
-  (function(ColumnType2) {
-    ColumnType2["Varchar"] = "varchar";
-    ColumnType2["Varbinary"] = "varbinary";
-    ColumnType2["Uint256"] = "uint256";
-    ColumnType2["Int256"] = "int256";
-    ColumnType2["Bigint"] = "bigint";
-    ColumnType2["Integer"] = "integer";
-    ColumnType2["Double"] = "double";
-    ColumnType2["Boolean"] = "boolean";
-    ColumnType2["Timestamp"] = "timestamp";
-    ColumnType2["Date"] = "date";
+  (function(ColumnType) {
+    ColumnType["Varchar"] = "varchar";
+    ColumnType["Varbinary"] = "varbinary";
+    ColumnType["Uint256"] = "uint256";
+    ColumnType["Int256"] = "int256";
+    ColumnType["Bigint"] = "bigint";
+    ColumnType["Integer"] = "integer";
+    ColumnType["Double"] = "double";
+    ColumnType["Boolean"] = "boolean";
+    ColumnType["Timestamp"] = "timestamp";
+    ColumnType["Date"] = "date";
   })(ColumnType || (exports.ColumnType = ColumnType = {}));
   var ContentType;
-  (function(ContentType2) {
-    ContentType2["Json"] = "application/json";
-    ContentType2["Csv"] = "text/csv";
-    ContentType2["NDJson"] = "application/x-ndjson";
+  (function(ContentType) {
+    ContentType["Json"] = "application/json";
+    ContentType["Csv"] = "text/csv";
+    ContentType["NDJson"] = "application/x-ndjson";
   })(ContentType || (exports.ContentType = ContentType = {}));
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/response.js
-var require_response = __commonJS((exports) => {
+var require_response = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.ExecutionState = undefined;
   exports.concatResultCSV = concatResultCSV;
   exports.concatResultResponse = concatResultResponse;
   var ExecutionState;
-  (function(ExecutionState2) {
-    ExecutionState2["COMPLETED"] = "QUERY_STATE_COMPLETED";
-    ExecutionState2["EXECUTING"] = "QUERY_STATE_EXECUTING";
-    ExecutionState2["PENDING"] = "QUERY_STATE_PENDING";
-    ExecutionState2["CANCELLED"] = "QUERY_STATE_CANCELLED";
-    ExecutionState2["FAILED"] = "QUERY_STATE_FAILED";
-    ExecutionState2["EXPIRED"] = "QUERY_STATE_EXPIRED";
+  (function(ExecutionState) {
+    ExecutionState["COMPLETED"] = "QUERY_STATE_COMPLETED";
+    ExecutionState["EXECUTING"] = "QUERY_STATE_EXECUTING";
+    ExecutionState["PENDING"] = "QUERY_STATE_PENDING";
+    ExecutionState["CANCELLED"] = "QUERY_STATE_CANCELLED";
+    ExecutionState["FAILED"] = "QUERY_STATE_FAILED";
+    ExecutionState["EXPIRED"] = "QUERY_STATE_EXPIRED";
   })(ExecutionState || (exports.ExecutionState = ExecutionState = {}));
   function concatResultCSV(left, right) {
     left.next_uri = right.next_uri;
@@ -261,7 +263,7 @@ var require_response = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/types/index.js
-var require_types = __commonJS((exports) => {
+var require_types = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
       k2 = k;
@@ -291,7 +293,7 @@ var require_types = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/utils.js
-var require_utils = __commonJS((exports) => {
+var require_utils = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.logPrefix = undefined;
   exports.sleep = sleep;
@@ -319,7 +321,7 @@ var require_utils = __commonJS((exports) => {
 });
 
 // node_modules/loglevel/lib/loglevel.js
-var require_loglevel = __commonJS((exports, module) => {
+var require_loglevel = __commonJS(function(exports, module) {
   (function(root, definition) {
     if (typeof define === "function" && define.amd) {
       define(definition);
@@ -558,7 +560,7 @@ var require_loglevel = __commonJS((exports, module) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/package.json
-var require_package = __commonJS((exports, module) => {
+var require_package = __commonJS(function(exports, module) {
   module.exports = {
     name: "@duneanalytics/client-sdk",
     version: "0.3.1",
@@ -606,7 +608,7 @@ var require_package = __commonJS((exports, module) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/router.js
-var require_router = __commonJS((exports) => {
+var require_router = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
   };
@@ -618,11 +620,11 @@ var require_router = __commonJS((exports) => {
   var utils_1 = require_utils();
   var BASE_URL = "https://api.dune.com/api";
   var RequestMethod;
-  (function(RequestMethod2) {
-    RequestMethod2["GET"] = "GET";
-    RequestMethod2["POST"] = "POST";
-    RequestMethod2["PATCH"] = "PATCH";
-    RequestMethod2["DELETE"] = "DELETE";
+  (function(RequestMethod) {
+    RequestMethod["GET"] = "GET";
+    RequestMethod["POST"] = "POST";
+    RequestMethod["PATCH"] = "PATCH";
+    RequestMethod["DELETE"] = "DELETE";
   })(RequestMethod || (RequestMethod = {}));
 
   class Router {
@@ -697,7 +699,7 @@ var require_router = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/deprecation.js
-var require_deprecation = __commonJS((exports) => {
+var require_deprecation = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
   };
@@ -716,7 +718,7 @@ var require_deprecation = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/constants.js
-var require_constants = __commonJS((exports) => {
+var require_constants = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.DEFAULT_GET_PARAMS = exports.MAX_NUM_ROWS_PER_BATCH = exports.DUNE_CSV_NEXT_OFFSET_HEADER = exports.DUNE_CSV_NEXT_URI_HEADER = exports.THREE_MONTHS_IN_HOURS = exports.POLL_FREQUENCY_SECONDS = undefined;
   exports.POLL_FREQUENCY_SECONDS = 1;
@@ -732,7 +734,7 @@ var require_constants = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/execution.js
-var require_execution = __commonJS((exports) => {
+var require_execution = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
   };
@@ -845,7 +847,7 @@ var require_execution = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/query.js
-var require_query2 = __commonJS((exports) => {
+var require_query2 = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
   };
@@ -907,7 +909,7 @@ var require_query2 = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/table.js
-var require_table = __commonJS((exports) => {
+var require_table = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.TableAPI = undefined;
   var router_1 = require_router();
@@ -944,7 +946,7 @@ var require_table = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/custom.js
-var require_custom = __commonJS((exports) => {
+var require_custom = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.CustomAPI = undefined;
   var router_1 = require_router();
@@ -959,7 +961,7 @@ var require_custom = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/usage.js
-var require_usage = __commonJS((exports) => {
+var require_usage = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.UsageAPI = undefined;
   var router_1 = require_router();
@@ -973,7 +975,7 @@ var require_usage = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/pipeline.js
-var require_pipeline = __commonJS((exports) => {
+var require_pipeline = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.PipelineAPI = undefined;
   var router_1 = require_router();
@@ -987,7 +989,7 @@ var require_pipeline = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/dataset.js
-var require_dataset = __commonJS((exports) => {
+var require_dataset = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.DatasetAPI = undefined;
   var router_1 = require_router();
@@ -1004,7 +1006,7 @@ var require_dataset = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/uploads.js
-var require_uploads = __commonJS((exports) => {
+var require_uploads = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.UploadsAPI = undefined;
   var router_1 = require_router();
@@ -1043,7 +1045,7 @@ var require_uploads = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/client.js
-var require_client = __commonJS((exports) => {
+var require_client = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
       k2 = k;
@@ -1066,10 +1068,10 @@ var require_client = __commonJS((exports) => {
   });
   var __importStar = exports && exports.__importStar || function() {
     var ownKeys = function(o) {
-      ownKeys = Object.getOwnPropertyNames || function(o2) {
+      ownKeys = Object.getOwnPropertyNames || function(o) {
         var ar = [];
-        for (var k in o2)
-          if (Object.prototype.hasOwnProperty.call(o2, k))
+        for (var k in o)
+          if (Object.prototype.hasOwnProperty.call(o, k))
             ar[ar.length] = k;
         return ar;
       };
@@ -1223,7 +1225,7 @@ var require_client = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/api/index.js
-var require_api = __commonJS((exports) => {
+var require_api = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
       k2 = k;
@@ -1258,7 +1260,7 @@ var require_api = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/paginator.js
-var require_paginator = __commonJS((exports) => {
+var require_paginator = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.Paginator = undefined;
   var types_1 = require_types();
@@ -1348,7 +1350,7 @@ var require_paginator = __commonJS((exports) => {
 });
 
 // node_modules/@duneanalytics/client-sdk/dist/cjs/index.js
-var require_cjs = __commonJS((exports) => {
+var require_cjs = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
       k2 = k;
@@ -1590,9 +1592,9 @@ class Diff {
       if (!component.removed) {
         if (!component.added && this.useLongestToken) {
           let value = newTokens.slice(newPos, newPos + component.count);
-          value = value.map(function(value2, i) {
+          value = value.map(function(value, i) {
             const oldValue = oldTokens[oldPos + i];
-            return oldValue.length > value2.length ? oldValue : value2;
+            return oldValue.length > value.length ? oldValue : value;
           });
           component.value = this.join(value);
         } else {
@@ -2441,35 +2443,35 @@ function extractValue(str, ptr, end, depth, integersAsBigInt) {
   }
   let c = str[ptr];
   if (c === "[" || c === "{") {
-    let [value, endPtr2] = c === "[" ? parseArray(str, ptr, depth, integersAsBigInt) : parseInlineTable(str, ptr, depth, integersAsBigInt);
+    let [value, endPtr] = c === "[" ? parseArray(str, ptr, depth, integersAsBigInt) : parseInlineTable(str, ptr, depth, integersAsBigInt);
     if (end) {
-      endPtr2 = skipVoid(str, endPtr2);
-      if (str[endPtr2] === ",")
-        endPtr2++;
-      else if (str[endPtr2] !== end) {
+      endPtr = skipVoid(str, endPtr);
+      if (str[endPtr] === ",")
+        endPtr++;
+      else if (str[endPtr] !== end) {
         throw new TomlError("expected comma or end of structure", {
           toml: str,
-          ptr: endPtr2
+          ptr: endPtr
         });
       }
     }
-    return [value, endPtr2];
+    return [value, endPtr];
   }
   if (c === '"' || c === "'") {
-    let [parsed, endPtr2] = parseString(str, ptr);
+    let [parsed, endPtr] = parseString(str, ptr);
     if (end) {
-      endPtr2 = skipVoid(str, endPtr2);
-      if (str[endPtr2] && str[endPtr2] !== "," && str[endPtr2] !== end && str[endPtr2] !== `
-` && str[endPtr2] !== "\r") {
+      endPtr = skipVoid(str, endPtr);
+      if (str[endPtr] && str[endPtr] !== "," && str[endPtr] !== end && str[endPtr] !== `
+` && str[endPtr] !== "\r") {
         throw new TomlError("unexpected character encountered", {
           toml: str,
-          ptr: endPtr2
+          ptr: endPtr
         });
       }
-      if (str[endPtr2] === ",")
-        endPtr2++;
+      if (str[endPtr] === ",")
+        endPtr++;
     }
-    return [parsed, endPtr2];
+    return [parsed, endPtr];
   }
   let endPtr = skipUntil(str, ptr, ",", end);
   let slice = sliceAndTrimEndOf(str, ptr, endPtr - (str[endPtr - 1] === "," ? 1 : 0));
@@ -2908,8 +2910,9 @@ function resolveQueryConfig(filePath) {
 }
 function detectChangedFiles(queryPath, base) {
   const diffBase = base || detectDiffBase();
+  let result;
   try {
-    const result = execFileSync("git", [
+    result = execFileSync("git", [
       "diff",
       "--name-only",
       "--diff-filter=ACMRT",
@@ -2917,12 +2920,13 @@ function detectChangedFiles(queryPath, base) {
       "HEAD",
       "--",
       queryPath
-    ], { encoding: "utf8" });
-    return result.trim().split(`
-`).filter((f) => f.endsWith(".sql") && f !== "");
-  } catch {
-    return [];
+    ], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (error) {
+    const stderr = String(error.stderr ?? "").trim();
+    throw new Error(`Could not detect changed query files: \`git diff ${diffBase} HEAD\` failed` + (stderr ? ` (${stderr})` : "") + ". The base commit is probably missing from a shallow clone; set " + "`fetch-depth: 0` on actions/checkout, or pass `changed-files`.", { cause: error });
   }
+  return result.trim().split(`
+`).filter((f) => f.endsWith(".sql") && f !== "");
 }
 function detectDiffBase() {
   const baseRef = process.env.GITHUB_BASE_REF;
@@ -3175,4 +3179,4 @@ Results: ${updated} updated, ${unchanged} unchanged, ${skipped} skipped, ${faile
 }
 main();
 
-//# debugId=6AD01E3E78591C8264756E2164756E21
+//# debugId=98757FD7EB06A7D964756E2164756E21

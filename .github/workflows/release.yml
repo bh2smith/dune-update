@@ -3,10 +3,11 @@
 # `v1.x.y` releases automatically, and publishes the package to npm.
 #
 # Release process:
-#   1. Bump `version` in package.json to match the new tag and merge to main.
-#   2. Publish a GitHub release with a `v{major}.{minor}.{patch}` tag.
-#   3. This workflow re-points the `v{major}` tag at that release and
+#   1. Publish a GitHub release with a `v{major}.{minor}.{patch}` tag.
+#   2. This workflow re-points the `v{major}` tag at that release and
 #      publishes to npm (requires the NPM_TOKEN repository secret).
+#      The npm version comes from the tag, so package.json's `version` is
+#      never bumped by hand.
 name: Release
 
 on:
@@ -54,16 +55,17 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      - name: Verify version matches release tag
-        id: verify-version
+      - name: Set version from release tag
+        id: set-version
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          PKG="v$(node -p "require('./package.json').version")"
-          if [ "$TAG" != "$PKG" ]; then
-            echo "package.json version ($PKG) does not match release tag ($TAG)"
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tag '$TAG' is not v{major}.{minor}.{patch}"
             exit 1
           fi
+          # Only the published package.json changes; nothing is committed.
+          npm version "${TAG#v}" --no-git-tag-version --allow-same-version
 
       # dist/ is committed and verified by check-dist, so no build step.
       - name: Publish

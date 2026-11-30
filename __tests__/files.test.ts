@@ -7,7 +7,9 @@ import {
   readQueryFile,
   readDuneToml,
   resolveQueryConfig,
+  detectChangedFiles,
 } from "../src/files";
+import { execFileSync } from "node:child_process";
 
 describe("extractQueryId", () => {
   it("extracts query ID from standard filename", () => {
@@ -145,5 +147,45 @@ describe("resolveQueryConfig", () => {
       queryId: 999,
       file: sqlPath,
     });
+  });
+});
+
+describe("detectChangedFiles", () => {
+  let repo: string;
+  let cwd: string;
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim();
+
+  beforeEach(() => {
+    cwd = process.cwd();
+    repo = mkdtempSync(join(tmpdir(), "dune-update-git-"));
+    git("init", "-q");
+    git("config", "user.email", "test@example.com");
+    git("config", "user.name", "test");
+    writeFileSync(join(repo, "a.sql"), "select 1");
+    git("add", ".");
+    git("commit", "-q", "-m", "first");
+    writeFileSync(join(repo, "b.sql"), "select 2");
+    git("add", ".");
+    git("commit", "-q", "-m", "second");
+    process.chdir(repo);
+  });
+
+  afterEach(() => {
+    process.chdir(cwd);
+    rmSync(repo, { recursive: true, force: true });
+  });
+
+  it("returns the .sql files changed since the base commit", () => {
+    expect(detectChangedFiles(".", git("rev-parse", "HEAD~1"))).toEqual([
+      "b.sql",
+    ]);
+  });
+
+  it("throws instead of reporting no changes when the base commit is missing", () => {
+    // What a depth-1 checkout sees: the push's `before` SHA is not in the clone.
+    expect(() =>
+      detectChangedFiles(".", "0343b26ac305eaba1543d2d1b952fdbe4c2997ae"),
+    ).toThrow(/fetch-depth: 0/);
   });
 });

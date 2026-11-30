@@ -64,8 +64,9 @@ export function resolveQueryConfig(filePath: string): QueryConfig | null {
 export function detectChangedFiles(queryPath: string, base?: string): string[] {
   const diffBase = base || detectDiffBase();
 
+  let result: string;
   try {
-    const result = execFileSync(
+    result = execFileSync(
       "git",
       [
         "diff",
@@ -76,15 +77,23 @@ export function detectChangedFiles(queryPath: string, base?: string): string[] {
         "--",
         queryPath,
       ],
-      { encoding: "utf8" },
+      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
     );
-    return result
-      .trim()
-      .split("\n")
-      .filter(f => f.endsWith(".sql") && f !== "");
-  } catch {
-    return [];
+  } catch (error) {
+    // A failed diff must not read as "nothing changed": that silently skips updates.
+    const stderr = String((error as { stderr?: unknown }).stderr ?? "").trim();
+    throw new Error(
+      `Could not detect changed query files: \`git diff ${diffBase} HEAD\` failed` +
+        (stderr ? ` (${stderr})` : "") +
+        ". The base commit is probably missing from a shallow clone; set " +
+        "`fetch-depth: 0` on actions/checkout, or pass `changed-files`.",
+      { cause: error },
+    );
   }
+  return result
+    .trim()
+    .split("\n")
+    .filter(f => f.endsWith(".sql") && f !== "");
 }
 
 function detectDiffBase(): string {

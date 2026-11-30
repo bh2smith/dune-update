@@ -184,9 +184,7 @@ each query update, with collapsible diffs for changed queries.
 
 ## CLI Usage
 
-Run locally without GitHub Actions. The package is not yet published to npm
-([#36](https://github.com/bh2smith/dune-update/issues/36)), so run it straight
-from the repository:
+Run locally without GitHub Actions, straight from the repository:
 
 ```bash
 # Run without installing (uses the committed dist/ bundle)
